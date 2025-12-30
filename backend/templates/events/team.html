@@ -1,0 +1,207 @@
+{% extends 'base.html' %}
+{%load static %}
+
+{% block content %}
+
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(to bottom right, #f1f6fd, #e6ecfa);
+        font-family: "Poppins", sans-serif;
+        color: #222;
+        scroll-behavior: smooth;
+      }
+
+      /* ------------------------------
+         TEAMS SECTION
+      --------------------------------*/
+      section#teams {
+        padding: 90px 0;
+      }
+
+      .section-heading h3 {
+        color: #141428;
+        font-weight: 700;
+        position: relative;
+      }
+
+      .section-heading h3::after {
+        content: "";
+        width: 60px;
+        height: 3px;
+        background: #ffcc70;
+        display: block;
+        margin: 15px auto 0;
+        border-radius: 2px;
+      }
+
+      .section-heading .lead {
+        color: #555;
+        font-size: 1rem;
+        margin-top: 10px;
+      }
+
+      /* Team Cards */
+      .team-card {
+        background: #fff;
+        border-radius: 20px;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        transition: all 0.4s ease;
+      }
+
+      .team-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+      }
+
+      .team-card img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+        transition: transform 0.4s ease;
+      }
+
+      .team-card:hover img {
+        transform: scale(1.08);
+      }
+
+      .team-card .card-body {
+        padding: 20px;
+        text-align: center;
+      }
+
+      .team-card h5 {
+        font-weight: 700;
+        color: #141428;
+      }
+
+      .team-card p {
+        font-size: 0.95rem;
+        color: #555;
+      }
+
+    </style>
+  </head>
+
+  <body>
+
+
+    <!-- Teams Section -->
+    <section id="teams" class="section">
+      <div class="container text-center section-heading mb-5">
+        <h3>Our Event Teams</h3>
+        <br />
+        <p class="lead">
+          The backbone of <strong>EventVerse</strong> — these teams bring life,
+          innovation, and organization to every college celebration.
+          From managing logistics to showcasing creativity, meet the talented
+          teams who make it all happen!
+        </p>
+      </div>
+
+      <div class="container">
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+          <!-- Cultural Team -->
+          <div class="col">
+            <div class="team-card">
+              <img
+                src="https://www.tmu.ac.in/uploads/events/past_event/549_image1.webp"
+                alt="Cultural Team"
+              />
+              <div class="card-body">
+                <h5>Cultural Team</h5>
+                <p>
+                  The heart of campus festivity — organizing dance, drama, and
+                  music events that unite everyone in joy and rhythm.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Technical Team -->
+          <div class="col">
+            <div class="team-card">
+              <img
+                src="https://shahpur.ctgroup.in/storage/app/public/Event/CT-Event-1758081364.jpg"
+                alt="Technical Team"
+              />
+              <div class="card-body">
+                <h5>Technical Team</h5>
+                <p>
+                  Innovators behind every digital and tech setup — ensuring
+                  smooth operations, lighting, and sound during events.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Fine Arts Team -->
+          <div class="col">
+            <div class="team-card">
+              <img
+                src="https://pccegoa.edu.in/wp-content/uploads/2025/05/kuru-2025-2.jpg"
+                alt="Fine Arts Team"
+              />
+              <div class="card-body">
+                <h5>Fine Arts Team</h5>
+                <p>
+                  The creative soul — crafting visual wonders through
+                  decorations, posters, and artwork that define event themes.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Management Team -->
+          <div class="col">
+            <div class="team-card">
+              <img
+                src="https://cmrtc.ac.in/wp-content/uploads/2025/09/Picture87-1.jpg"
+                alt="Management Team"
+              />
+              <div class="card-body">
+                <h5>Management Team</h5>
+                <p>
+                  The planners and coordinators who ensure every event runs
+                  flawlessly from start to finish.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Discipline Team -->
+          <div class="col">
+            <div class="team-card">
+              <img
+                src="https://www.tmu.ac.in/uploads/events/past_event/347_image1.webp"
+                alt="Discipline Team"
+              />
+              <div class="card-body">
+                <h5>Discipline Team</h5>
+                <p>
+                  The guardians of order and decorum — maintaining safety and
+                  ensuring smooth crowd management throughout events.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  
+
+    <script>
+      // Toggle menu for mobile
+      const toggle = document.getElementById("menu-toggle");
+      const menu = document.getElementById("nav-menu");
+      toggle.addEventListener("click", () => {
+        menu.classList.toggle("show-menu");
+      });
+    </script>
+  </body>
+</html>
+
+{% endblock %}

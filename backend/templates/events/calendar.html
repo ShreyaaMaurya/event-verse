@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calendar | EventVerse</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'events/style.css' %}" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      .calendar-list .event-item {
+        margin-bottom: 18px;
+      }
+      .event-date {
+        font-weight: 700;
+        color: #5a67d8;
+      }
+
+      #calendar {
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+      #calendar .fc {
+        min-height: 600px;
+      }
+    </style>
+    <!-- FullCalendar core styles -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/main.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="container nav-container">
+        <h1 class="logo">EventVerse</h1>
+        <nav id="nav-menu">
+          <a href="{% url 'competitions' %}">Competitions</a>
+          <a href="{% url 'events' %}">Events</a>
+          <a href="{% url 'team' %}">Teams</a>
+          <a href="{% url 'contact' %}">Contact Us</a>
+          <a href="{% url 'register' %}" class="register-btn">Join Now</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container mt-5">
+      <h2 class="text-center mb-4">Upcoming Events Calendar</h2>
+
+      <div id="calendar"></div>
+
+      {% if request.user.is_superuser %}
+      <div class="text-center mt-4">
+        <a class="btn btn-primary" href="{% url 'event_create' %}"
+          >Create New Event</a
+        >
+      </div>
+      {% endif %}
+    </main>
+
+    <footer class="footer mt-5">
+      <p>© 2025 <strong>EventVerse</strong>. All Rights Reserved.</p>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        var calendarEl = document.getElementById("calendar");
+        var calendar = new FullCalendar.Calendar(calendarEl, {
+          initialView: "dayGridMonth",
+          timeZone: "local",
+          headerToolbar: {
+            left: "prev,next today",
+            center: "title",
+            right: "dayGridMonth,timeGridWeek,timeGridDay,listMonth",
+          },
+          events: '{% url "events_json" %}',
+          eventTimeFormat: {
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: false,
+          },
+          eventClick: function (info) {
+            // open the event detail page when an event is clicked
+            if (info.event.url) {
+              info.jsEvent.preventDefault();
+              window.location.href = info.event.url;
+            }
+          },
+        });
+        calendar.render();
+      });
+    </script>
+  </body>
+</html>

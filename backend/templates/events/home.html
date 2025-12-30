@@ -1,0 +1,1135 @@
+{% extends 'base.html' %}
+{%load static %}
+{% block content %}
+
+        <style>
+
+      /* 🌟 BODY BASE */
+      body {
+        background: linear-gradient(to bottom right, #f4f4f8, #e8e9f3);
+        font-family: "Poppins", sans-serif;
+        color: #2d2d2d;
+        scroll-behavior: smooth;
+      }
+      /* HERO SECTION */
+      .hero {
+        position: relative;
+        background: url("https://images.unsplash.com/photo-1459749411175-04bf5292ceea?ixlib=rb-4.1.0&auto=format&fit=crop&q=80&w=2070")
+          center/cover no-repeat;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        overflow: hidden;
+      }
+
+      /* Add blur to background */
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        backdrop-filter: blur(1px);
+        background: rgba(0, 0, 0, 0.2);
+        z-index: 1;
+      }
+
+      /* Semi-transparent card */
+      .card-style {
+        position: relative;
+        z-index: 2;
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        padding: 40px 60px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        color: #fff;
+        animation: fadeInUp 1.2s ease forwards;
+      }
+
+      .hero-content h2 {
+        font-size: 3.5rem;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 20px;
+      }
+
+      .hero-content h4 {
+        font-size: 1.3rem;
+        color: #f0f0f0;
+      }
+
+      .hero-btn {
+        display: inline-block;
+        margin-top: 30px;
+        background: linear-gradient(90deg, #5a67d8, #7f9cf5);
+        color: #fff;
+        padding: 12px 30px;
+        border-radius: 30px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.3s ease;
+      }
+
+      .hero-btn:hover {
+        background: linear-gradient(90deg, #667eea, #764ba2);
+        transform: scale(1.05);
+        box-shadow: 0 8px 20px rgba(118, 75, 162, 0.4);
+      }
+
+      /* Fade In Animation */
+      @keyframes fadeInUp {
+        0% {
+          opacity: 0;
+          transform: translateY(40px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* SECTION HEADINGS */
+      section h2 {
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 30px;
+        color: #333;
+        position: relative;
+      }
+
+      section h2::after {
+        content: "";
+        display: block;
+        width: 70px;
+        height: 4px;
+        background: linear-gradient(90deg, #5a67d8, #7f9cf5);
+        margin: 10px auto 0;
+        border-radius: 2px;
+      }
+
+      /* ABOUT SECTION */
+      .about {
+        background: #fff;
+        border-radius: 20px;
+        padding: 60px 40px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        margin: 80px auto;
+      }
+
+      .about-content {
+        display: flex;
+        align-items: center;
+        gap: 40px;
+        flex-wrap: wrap;
+      }
+
+      .about-content img {
+        width: 50%;
+        border-radius: 16px;
+        box-shadow: 0 8px 20px rgba(90, 103, 216, 0.2);
+      }
+
+      .about-content p {
+        flex: 1;
+        font-size: 1.1rem;
+        line-height: 1.7;
+      }
+
+      .carousel-section {
+        background: linear-gradient(
+            rgba(169, 166, 227, 0.6),
+            rgba(169, 166, 227, 0.6)
+          ),
+          url("https://www.eventbrite.com/blog/wp-content/uploads/2020/03/college-events-ideas-feature.jpg");
+        background-size: cover;
+        background-position: center;
+      }
+
+      .carousel-img {
+        height: 90vh;
+        object-fit: cover;
+        filter: brightness(60%) blur(1.5px); /* slightly dark and blurred */
+      }
+
+      .info-card {
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(8px);
+        border-radius: 16px;
+        padding: 30px;
+        color: #fff;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        max-width: 600px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .info-card h1,
+      .info-card p {
+        color: #fff !important;
+      }
+
+      .carousel-image-wrapper {
+        position: relative;
+      }
+
+      .carousel-section {
+        margin: 0;
+        padding: 0;
+      }
+
+      .carousel-caption {
+        left: 5%;
+        right: 5%;
+      }
+
+      /* EVENT CARDS */
+      .event-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        margin-top: 40px;
+      }
+
+      .event-card {
+        background: #ffffff;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+      }
+
+      .event-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 10px 25px rgba(90, 103, 216, 0.2);
+      }
+
+      .event-card img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+      }
+
+      .event-card h3 {
+        margin: 15px 0 8px;
+        color: #333;
+      }
+
+      .event-card p {
+        padding: 0 20px 10px;
+        color: #555;
+      }
+
+      .btn-learn {
+        background: linear-gradient(90deg, #5a67d8, #7f9cf5);
+        color: #fff;
+        border: none;
+        padding: 10px 25px;
+        border-radius: 25px;
+        margin-bottom: 15px;
+        cursor: pointer;
+        transition: 0.3s ease;
+      }
+
+      .btn-learn:hover {
+        background: linear-gradient(90deg, #667eea, #764ba2);
+        transform: scale(1.08);
+      }
+
+      .expand-panel {
+        background: #f8f9fa;
+        border-radius: 10px;
+        padding: 20px;
+        margin: 15px;
+        display: none;
+      }
+
+      .expand-panel.active {
+        display: block;
+      }
+
+  .testimonial-card {
+    background: #fff;
+  }
+
+  .testimonial-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  }
+
+  .testimonial-img {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #ffcc70;
+  }
+
+  .testimonials h2 {
+    color: #141428;
+    font-weight: 700;
+    text-shadow: 1px 1px 6px rgba(255, 204, 112, 0.3);
+  }
+/* FAQ SECTION */
+      .faq {
+        background: #fff;
+        padding: 60px 40px;
+        border-radius: 20px;
+        margin: 60px auto;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      /* REGISTER SECTION */
+      .register {
+        background: linear-gradient(90deg, #5a67d8, #7f9cf5);
+        color: white;
+        text-align: center;
+        padding: 80px 20px;
+      }
+
+      .register-btn-large {
+        background: #fff;
+        color: #5a67d8;
+        padding: 14px 35px;
+        font-weight: 600;
+        border-radius: 30px;
+        text-decoration: none;
+        transition: all 0.3s ease;
+      }
+
+      .register-btn-large:hover {
+        background: #ffcc70;
+        color: #333;
+      }
+
+      /* FOOTER */
+      footer.footer {
+        background: #1a1a2e;
+        color: #fff;
+        text-align: center;
+        padding: 40px 20px;
+        border-top: 3px solid #5a67d8;
+      }
+
+      footer.footer a {
+        color: #ffcc70;
+        text-decoration: none;
+      }
+
+      footer.footer .social-links a {
+        color: #fff;
+        font-size: 1.2rem;
+        margin: 0 10px;
+        transition: color 0.3s ease, transform 0.3s ease;
+      }
+
+      footer.footer .social-links a:hover {
+        color: #ffcc70;
+        transform: scale(1.2);
+      }
+      .expand-panel {
+        background: #f8f9fa;
+        border-radius: 10px;
+        padding: 20px;
+        margin: 15px;
+        display: none;
+        opacity: 0;
+        transform: translateY(-10px);
+        transition: all 0.3s ease;
+      }
+
+      .expand-panel.active {
+        display: block;
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+
+  #chatbot-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    font-family: "Poppins", sans-serif;
+    z-index: 1000;
+  }
+
+  #chatbot-toggle {
+    background: #ffcc70;
+    border: none;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    font-size: 28px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    transition: 0.3s;
+  }
+
+  #chatbot-toggle:hover {
+    transform: scale(1.1);
+  }
+
+  #chatbot-box {
+    width: 330px;
+    height: 420px;
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  #chatbot-box.hidden {
+    display: none;
+  }
+
+  #chatbot-header {
+    background: #141428;
+    color: #ffcc70;
+    padding: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  #chatbot-messages {
+    flex: 1;
+    padding: 10px;
+    overflow-y: auto;
+    font-size: 0.9rem;
+  }
+
+  .message {
+    padding: 8px 10px;
+    margin: 6px 0;
+    border-radius: 10px;
+    max-width: 80%;
+    line-height: 1.4;
+    word-wrap: break-word;
+  }
+
+  .message.user {
+    background: #e1f5fe;
+    align-self: flex-end;
+    text-align: right;
+  }
+
+  .message.bot {
+    background: #f5f5f5;
+    align-self: flex-start;
+  }
+
+  #chatbot-input-area {
+    display: flex;
+    border-top: 1px solid #ccc;
+  }
+
+  #chatbot-input {
+    flex: 1;
+    border: none;
+    padding: 8px 10px;
+    outline: none;
+  }
+
+  #chatbot-send {
+    background: #141428;
+    color: #ffcc70;
+    border: none;
+    padding: 8px 15px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  #chatbot-send:hover {
+    background: #1f1f38;
+  }
+
+  #chatbot-suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 10px;
+  }
+
+  .suggestion {
+    background: #ffcc70;
+    border: none;
+    border-radius: 8px;
+    padding: 5px 10px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: 0.3s;
+  }
+
+  .suggestion:hover {
+    background: #f5b900;
+  }
+
+/* Header */
+#chatbot-header {
+  background: #141428;
+  color: #ffcc70;
+  padding: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#chatbot-messages {
+  height: 300px;
+  overflow-y: auto;
+  padding: 10px;
+  font-size: 14px;
+}
+
+.message {
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+
+.user {
+  text-align: right;
+  color: #333;
+}
+
+.bot {
+  text-align: left;
+  color: #141428;
+}
+
+/* Input area */
+#chatbot-input-area {
+  display: flex;
+  border-top: 1px solid #ddd;
+}
+
+#chatbot-input {
+  flex: 1;
+  border: none;
+  padding: 10px;
+  outline: none;
+}
+
+#chatbot-send {
+  background: #ffcc70;
+  border: none;
+  padding: 10px 15px;
+  cursor: pointer;
+}
+
+/* ------------------------------ MOBILE RESPONSIVE ------------------------------ */
+@media (max-width: 768px) {
+  /* Hero Section Mobile */
+  .hero {
+    height: 100vh;
+    padding: 20px;
+  }
+
+  .card-style {
+    padding: 30px 20px;
+    margin: 0 10px;
+  }
+
+  .hero-content h2 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+  }
+
+  .hero-content h4 {
+    font-size: 1.1rem;
+  }
+
+  .hero-btn {
+    padding: 10px 25px;
+    font-size: 0.9rem;
+  }
+
+  /* About Section Mobile */
+  .about {
+    padding: 40px 20px;
+    margin: 40px auto;
+  }
+
+  .about-content {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .about-content img {
+    width: 100%;
+    max-width: 400px;
+  }
+
+  .about-content p {
+    font-size: 1rem;
+    text-align: center;
+  }
+
+  /* Carousel Section Mobile */
+  .carousel-img {
+    height: 60vh;
+  }
+
+  .carousel-caption {
+    left: 10px;
+    right: 10px;
+    padding: 20px !important;
+  }
+
+  .info-card {
+    padding: 20px;
+    margin: 0;
+  }
+
+  .info-card h1 {
+    font-size: 1.8rem;
+  }
+
+  .info-card p {
+    font-size: 1rem;
+  }
+
+  /* Events Section Mobile */
+  .events {
+    padding: 40px 20px;
+  }
+
+  .event-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-top: 20px;
+  }
+
+  .event-card {
+    margin: 0 auto;
+    max-width: 350px;
+  }
+
+  .event-card img {
+    height: 180px;
+  }
+
+  .event-card h3 {
+    font-size: 1.2rem;
+  }
+
+  .event-card p {
+    font-size: 0.9rem;
+    padding: 0 15px 10px;
+  }
+
+  .btn-learn {
+    padding: 8px 20px;
+    font-size: 0.9rem;
+  }
+
+  /* Testimonials Mobile */
+  .testimonials {
+    padding: 40px 20px;
+  }
+
+  .testimonials h2 {
+    font-size: 1.8rem;
+    margin-bottom: 30px;
+  }
+
+  .testimonial-card {
+    margin-bottom: 20px;
+    padding: 20px;
+  }
+
+  .testimonial-img {
+    width: 70px;
+    height: 70px;
+  }
+
+  .testimonial-card h5 {
+    font-size: 1.1rem;
+  }
+
+  .testimonial-text {
+    font-size: 0.9rem;
+  }
+
+  /* Chatbot Mobile */
+  #chatbot-container {
+    bottom: 10px;
+    right: 10px;
+  }
+
+  #chatbot-toggle {
+    width: 50px;
+    height: 50px;
+    font-size: 24px;
+  }
+
+  #chatbot-box {
+    width: 280px;
+    height: 380px;
+    right: -10px;
+    bottom: 60px;
+  }
+
+  #chatbot-header h5 {
+    font-size: 1rem;
+  }
+
+  #chatbot-messages {
+    font-size: 0.85rem;
+  }
+
+  .message {
+    padding: 6px 8px;
+    font-size: 0.85rem;
+  }
+
+  #chatbot-input {
+    padding: 8px;
+    font-size: 0.9rem;
+  }
+
+  #chatbot-send {
+    padding: 8px 12px;
+    font-size: 0.9rem;
+  }
+
+  .suggestion {
+    padding: 4px 8px;
+    font-size: 0.75rem;
+  }
+
+  /* General Mobile Adjustments */
+  section h2 {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+  }
+
+  section h2::after {
+    width: 50px;
+    height: 3px;
+  }
+
+  .container {
+    padding: 0 15px;
+  }
+
+  .register {
+    padding: 60px 20px;
+  }
+
+  .register-btn-large {
+    padding: 12px 25px;
+    font-size: 0.9rem;
+  }
+
+  footer.footer {
+    padding: 30px 15px;
+  }
+}
+</style>
+    <section id="home" class="hero">
+      <div class="hero-overlay"></div>
+      <div class="hero-content card-style">
+        <h2>Welcome to EventVerse</h2>
+        <h5>Organize, manage, and enjoy your college events effortlessly.</h5>
+        <a href="#events" class="hero-btn">Explore Events</a>
+      </div>
+    </section>
+
+    <!-- ✅ ABOUT SECTION -->
+    <section id="about" class="about container">
+      <h2>About EventVerse</h2>
+      <div class="about-content">
+        <img
+          src="https://img.freepik.com/premium-photo/crowd-waving-american-flags-patriotic-rally-4th-july-celebration_172447-8745.jpg?semt=ais_hybrid&w=740&q=80"
+          alt="College Event"
+        />
+        <p>
+          EventVerse is the website for the annual cultural festival of our
+          University. Our platform helps students and coordinators easily
+          manage, promote, and participate in college events — whether it’s
+          cultural, technical, or sports. Experience a smoother, smarter way to
+          make every event a success.
+        </p>
+      </div>
+    </section>
+    
+    <!-- ✅ CAROUSEL -->
+    <section id="carousel" class="carousel-section">
+      <div
+        id="eventCarousel"
+        class="carousel slide carousel-fade"
+        data-bs-ride="carousel"
+      >
+        <div class="carousel-indicators">
+          <button
+            type="button"
+            data-bs-target="#eventCarousel"
+            data-bs-slide-to="0"
+            class="active"
+          ></button>
+          <button
+            type="button"
+            data-bs-target="#eventCarousel"
+            data-bs-slide-to="1"
+          ></button>
+          <button
+            type="button"
+            data-bs-target="#eventCarousel"
+            data-bs-slide-to="2"
+          ></button>
+        </div>
+
+        <div class="carousel-inner">
+          <!-- ✅ Slide 1 -->
+          <div class="carousel-item active">
+            <div class="carousel-image-wrapper">
+              <img
+                src="https://www.hire4event.com/blogs/wp-content/uploads/2019/02/hire4event.com_-1.jpg"
+                class="d-block w-100 carousel-img"
+                alt="Event 1"
+              />
+            </div>
+            <div
+              class="carousel-caption h-100 d-flex flex-column justify-content-center align-items-start p-5"
+            >
+              <div class="info-card text-start">
+                <h1 class="display-5 fw-bold mb-3">Cultural Extravaganza</h1>
+                <p class="lead mb-4">
+                  Experience music, dance, and art in one spectacular event!
+                </p>
+                <a href="#events" class="btn btn-primary btn-lg">Join Now</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- ✅ Slide 2 -->
+          <div class="carousel-item">
+            <div class="carousel-image-wrapper">
+              <img
+                src="https://paradisesound.co.in/wp-content/uploads/2013/02/School-College-Function-1.jpg"
+                class="d-block w-100 carousel-img"
+                alt="Event 2"
+              />
+            </div>
+            <div
+              class="carousel-caption h-100 d-flex flex-column justify-content-center align-items-start p-5"
+            >
+              <div class="info-card text-start">
+                <h1 class="display-5 fw-bold mb-3">Tech Symposium</h1>
+                <p class="lead mb-4">
+                  Innovate, compete, and showcase your technical skills.
+                </p>
+                <a href="#events" class="btn btn-primary btn-lg"
+                  >Register Now</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- ✅ Slide 3 -->
+          <div class="carousel-item">
+            <div class="carousel-image-wrapper">
+              <img
+                src="https://business.stthomas.edu/_media-library/opus-edge/events/images/opus-college-business-comedian-speaker.jpg"
+                class="d-block w-100 carousel-img"
+                alt="Event 3"
+              />
+            </div>
+            <div
+              class="carousel-caption h-100 d-flex flex-column justify-content-center align-items-start p-5"
+            >
+              <div class="info-card text-start">
+                <h1 class="display-5 fw-bold mb-3">Sports Meet</h1>
+                <p class="lead mb-4">
+                  Cheer for your teams and enjoy thrilling competitions.
+                </p>
+                <a href="#events" class="btn btn-primary btn-lg">Learn More</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <button
+          class="carousel-control-prev"
+          type="button"
+          data-bs-target="#eventCarousel"
+          data-bs-slide="prev"
+        >
+          <span
+            class="carousel-control-prev-icon bg-dark rounded-circle p-3"
+          ></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+
+        <button
+          class="carousel-control-next"
+          type="button"
+          data-bs-target="#eventCarousel"
+          data-bs-slide="next"
+        >
+          <span
+            class="carousel-control-next-icon bg-dark rounded-circle p-3"
+          ></span>
+          <span class="visually-hidden">Next</span>
+        </button>
+      </div>
+    </section>
+
+  </br>
+
+    <!-- ✅ EVENTS SECTION -->
+    <section id="events" class="events">
+      <div class="container text-center">
+        <h2>Upcoming Events</h2>
+        <div class="event-grid">
+          <!-- Event 1 -->
+          <div class="event-card">
+            <img
+              src="https://www.shridevidegree.org/wp-content/uploads/2022/12/college-cultural-fest-750x458.jpg"
+              alt="Cultural Fest"
+            />
+            <h3>Cultural Fest 2025</h3>
+            <p>Celebrate talent, creativity, and music at our annual fest.</p>
+            <button class="btn-learn">Learn More</button>
+            <div class="expand-panel">
+              <h4>Cultural Fest 2025 🎭</h4>
+              <p>
+                ✨ Experience an explosion of colors, dance, drama, and
+                creativity! Join us for three days of cultural performances and
+                competitions.
+              </p>
+              <p><b>Date:</b> March 15–17, 2025</p>
+              <p><b>Venue:</b> University Auditorium</p>
+              <button class="close-btn">Close</button>
+            </div>
+          </div>
+
+          <!-- Event 2 -->
+          <div class="event-card">
+            <img
+              src="https://www.toppersnotes.com/wp-content/uploads/2016/08/maxresdefault.jpg"
+              alt="Tech Symposium"
+            />
+            <h3>Tech Symposium</h3>
+            <p>
+              Innovate and compete with the best minds in tech this semester.
+            </p>
+            <button class="btn-learn">Learn More</button>
+            <div class="expand-panel">
+              <h4>Tech Symposium 💻</h4>
+              <p>
+                🚀 Dive into coding contests, hackathons, and AI challenges.
+                Showcase your innovation and technical skills.
+              </p>
+              <p><b>Date:</b> April 10–12, 2025</p>
+              <p><b>Venue:</b> Innovation Lab, Block A</p>
+              <button class="close-btn">Close</button>
+            </div>
+          </div>
+
+          <!-- Event 3 -->
+          <div class="event-card">
+            <img
+              src="https://kesjplawcollege.edu.in/wp-content/uploads/2020/01/sports-2019-20-3.jpg"
+              alt="Sports Meet"
+            />
+            <h3>Sports Meet</h3>
+            <p>
+              Show your athletic spirit and join us for thrilling competitions!
+            </p>
+            <button class="btn-learn">Learn More</button>
+            <div class="expand-panel">
+              <h4>Sports Meet 🏆</h4>
+              <p>
+                🏅 Compete in track, field, and team sports. Cheer for your
+                college teams and enjoy the spirit of sportsmanship.
+              </p>
+              <p><b>Date:</b> May 5–7, 2025</p>
+              <p><b>Venue:</b> University Sports Complex</p>
+              <button class="close-btn">Close</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+<!-- TESTIMONIALS SECTION -->
+<section id="testimonials" class="testimonials py-5">
+  <div class="container text-center">
+    <h2 class="mb-5 fw-bold">What Participants Say</h2>
+
+    <div class="row justify-content-center g-4">
+      <!-- Testimonial 1 -->
+      <div class="col-md-4 col-sm-6">
+        <div class="testimonial-card p-4 rounded-4 shadow-sm">
+          <div class="image-container">
+            <img src="https://i.pinimg.com/474x/56/7a/d2/567ad26c22b991cb9f52b999f70b855d.jpg" alt="Anjali" class="testimonial-img">
+          </div>
+          <h5 class="mt-3 fw-semibold">Anjali S.</h5>
+          <p class="text-muted small mb-2">Cultural Fest Participant</p>
+          <p class="testimonial-text">
+            “EventVerse made it so easy to register and stay updated on all the events. The cultural fest was a blast!”
+          </p>
+        </div>
+      </div>
+
+      <!-- Testimonial 2 -->
+      <div class="col-md-4 col-sm-6">
+        <div class="testimonial-card p-4 rounded-4 shadow-sm">
+          <div class="image-container">
+            <img src="https://thumbs.dreamstime.com/b/passport-photo-portrait-asian-smiling-woman-112116605.jpg" alt="Shraddha" class="testimonial-img">
+          </div>
+          <h5 class="mt-3 fw-semibold">Shristi P.</h5>
+          <p class="text-muted small mb-2">Hackathon Participant</p>
+          <p class="testimonial-text">
+            “I loved the tech symposium! The hackathon was challenging and fun. Kudos to the organizers!”
+          </p>
+        </div>
+      </div>
+
+      <!-- Testimonial 3 -->
+      <div class="col-md-4 col-sm-6">
+        <div class="testimonial-card p-4 rounded-4 shadow-sm">
+          <div class="image-container">
+            <img src="https://t4.ftcdn.net/jpg/01/67/07/95/360_F_167079543_Rk1lsNYGxsfbJHXqM4y7voo3cmm1DcpV.jpg" alt="Shreya" class="testimonial-img">
+          </div>
+          <h5 class="mt-3 fw-semibold">Shaima M.</h5>
+          <p class="text-muted small mb-2">Sports Meet Participant</p>
+          <p class="testimonial-text">
+            “The sports meet brought out the best in all of us. Such a well-organized event!”
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHATBOT CONTAINER -->
+<div id="chatbot-container">
+  <button id="chatbot-toggle">💬</button>
+
+  <div id="chatbot-box" class="hidden">
+    <div id="chatbot-header">
+      <h5>EventVerse Chatbot</h5>
+      <span id="chatbot-close">&times;</span>
+    </div>
+
+    <div id="chatbot-messages">
+      <div class="message bot">👋 Hi! I'm your EventVerse assistant. How can I help you today?</div>
+
+      <div id="chatbot-suggestions">
+        <button class="suggestion">How to register?</button>
+        <button class="suggestion">Show upcoming events</button>
+        <button class="suggestion">Contact info</button>
+        <button class="suggestion">Login issues</button>
+        <button class="suggestion">Event categories</button>
+      </div>
+    </div>
+
+    <div id="chatbot-input-area">
+      <input type="text" id="chatbot-input" placeholder="Type your message..." />
+      <button id="chatbot-send">Send</button>
+    </div>
+  </div>
+</div>
+
+    <!-- Font Awesome for icons -->
+    <script
+      src="https://kit.fontawesome.com/a076d05399.js"
+      crossorigin="anonymous"
+    ></script>
+    <script>
+      // Toggle Expand Panels
+      document.querySelectorAll(".btn-learn").forEach((button) => {
+        button.addEventListener("click", () => {
+          const panel = button.nextElementSibling;
+          // Close any other open panels before opening a new one
+          document
+            .querySelectorAll(".expand-panel.active")
+            .forEach((openPanel) => {
+              openPanel.classList.remove("active");
+            });
+          panel.classList.add("active");
+        });
+      });
+
+      // Close button functionality
+      document.querySelectorAll(".close-btn").forEach((button) => {
+        button.addEventListener("click", (e) => {
+          e.stopPropagation(); // prevent event bubbling
+          const panel = button.closest(".expand-panel");
+          panel.classList.remove("active");
+
+          // Optional smooth hide animation
+          panel.style.opacity = "0";
+          setTimeout(() => {
+            panel.classList.remove("active");
+            panel.style.opacity = "";
+          }, 300);
+        });
+      });
+
+
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const toggleBtn = document.getElementById("chatbot-toggle");
+    const chatBox = document.getElementById("chatbot-box");
+    const closeBtn = document.getElementById("chatbot-close");
+    const sendBtn = document.getElementById("chatbot-send");
+    const input = document.getElementById("chatbot-input");
+    const messages = document.getElementById("chatbot-messages");
+    const suggestions = document.querySelectorAll(".suggestion");
+
+    toggleBtn.onclick = () => chatBox.classList.toggle("hidden");
+    closeBtn.onclick = () => chatBox.classList.add("hidden");
+
+    sendBtn.onclick = sendMessage;
+    input.addEventListener("keypress", e => {
+      if (e.key === "Enter") sendMessage();
+    });
+
+    // Predefined responses
+    const responses = {
+      "how to register": "To register, go to the Register page, fill out your details, and select the event you want to join.",
+      "show upcoming events": "You can view all upcoming events on the 'Events' page.",
+      "contact info": "You can reach us at info@collegeevents.com or call +91 12345 67890.",
+      "login issues": "If you're facing login issues, ensure your email and password are correct, or reset your password.",
+      "event categories": "We have multiple categories like Cultural, Technical, and Sports events!"
+    };
+
+    suggestions.forEach(btn => {
+      btn.onclick = () => {
+        const text = btn.innerText;
+        appendMessage("user", text);
+        handleBotResponse(text);
+      };
+    });
+
+    function sendMessage() {
+      const text = input.value.trim();
+      if (!text) return;
+      appendMessage("user", text);
+      input.value = "";
+      handleBotResponse(text);
+    }
+
+    function handleBotResponse(text) {
+      const key = Object.keys(responses).find(k =>
+        text.toLowerCase().includes(k)
+      );
+      const reply = key ? responses[key] : "I'm not sure, but you can explore our website for more info!";
+      setTimeout(() => appendMessage("bot", reply), 400);
+    }
+
+    function appendMessage(sender, text) {
+      const msg = document.createElement("div");
+      msg.className = `message ${sender}`;
+      msg.innerText = text;
+      messages.appendChild(msg);
+      messages.scrollTop = messages.scrollHeight;
+    }
+  });
+</script>
+
+{% endblock %}

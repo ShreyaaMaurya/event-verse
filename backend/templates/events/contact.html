@@ -1,0 +1,419 @@
+{% extends 'base.html' %}
+{%load static %}
+
+{% block content %}
+
+    <style>
+      /* ------------------------------
+         GLOBAL PAGE STYLING
+      --------------------------------*/
+      body {
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(to bottom right, #f1f6fd, #e6ecfa);
+        font-family: "Poppins", sans-serif;
+        color: #222;
+        scroll-behavior: smooth;
+      }
+
+      /* ------------------------------
+         NAVBAR
+      --------------------------------*/
+      header.navbar {
+        position: sticky;
+        top: 0;
+        width: 100%;
+        background: rgba(20, 20, 40, 0.95);
+        backdrop-filter: blur(10px);
+        padding: 10px 0;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+        z-index: 1000;
+      }
+
+      .nav-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 40px;
+      }
+
+      .logo {
+        color: #ffcc70;
+        font-size: 1.6rem;
+        font-weight: 700;
+        letter-spacing: 1px;
+        margin: 0;
+      }
+
+      #nav-menu a {
+        text-decoration: none;
+        color: #fff;
+        margin: 0 18px;
+        font-weight: 500;
+        transition: color 0.3s ease, transform 0.3s ease;
+      }
+
+      #nav-menu a:hover {
+        color: #ffcc70;
+        transform: scale(1.08);
+      }
+
+      /* ------------------------------
+         CONTACT / ADVISORS SECTION
+      --------------------------------*/
+      #team.section {
+        padding: 90px 0;
+        background: transparent;
+      }
+
+      .section-heading h3 {
+        color: #141428;
+        font-weight: 700;
+        position: relative;
+      }
+
+      .section-heading h3::after {
+        content: "";
+        width: 60px;
+        height: 3px;
+        background: #ffcc70;
+        display: block;
+        margin: 15px auto 0;
+        border-radius: 2px;
+      }
+
+      .section-heading .lead {
+        color: #555;
+        font-size: 1rem;
+        margin-top: 10px;
+      }
+
+      /* Person Cards */
+      .hover-top-in {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .hover-top-in:hover {
+        transform: translateY(-5px);
+      }
+
+      .hover-top-in .hover-top--in {
+        transition: ease-in-out all 0.35s;
+        position: relative;
+        top: 0;
+      }
+
+      .hover-top-in:hover .hover-top--in {
+        top: -10px;
+      }
+
+      /* Avatar images */
+      .hover-top-in img {
+        width: 160px;
+        height: 160px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 6px solid #fff;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+        transition: transform 0.3s ease;
+        margin-bottom: 30px;
+      }
+
+      .hover-top-in:hover img {
+        transform: scale(1.05);
+      }
+
+      /* Card body */
+      .hover-top--in {
+        background: #fff;
+        border-radius: 20px;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+        transition: box-shadow 0.3s ease;
+      }
+
+      .hover-top-in:hover .hover-top--in {
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      }
+
+      /* Name & Role */
+      .hover-top--in h6 {
+        color: #141428;
+        font-weight: 700;
+      }
+
+      .hover-top--in small {
+        color: #666;
+        font-weight: 500;
+      }
+
+      /* Social Icons */
+      .icon-sm {
+        width: 1.8rem;
+        height: 1.8rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        font-size: 80%;
+        border-radius: 50%;
+        background-color: #ffcc70;
+        color: #141428;
+        transition: all 0.3s ease;
+      }
+
+      .icon-sm:hover {
+        background-color: #141428;
+        color: #ffcc70;
+        transform: translateY(-2px);
+      }
+
+      /* ------------------------------
+         FOOTER
+      --------------------------------*/
+      footer.footer {
+        background: #141428;
+        color: #fff;
+        text-align: center;
+        padding: 25px 10px;
+        font-size: 0.95rem;
+        box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.3);
+      }
+
+      footer.footer a {
+        color: #ffcc70;
+        text-decoration: none;
+      }
+
+      footer.footer a:hover {
+        text-decoration: underline;
+      }
+
+      /* ------------------------------
+         ANIMATION
+      --------------------------------*/
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .fade-in {
+        animation: fadeInUp 0.6s ease forwards;
+        opacity: 0;
+      }
+
+      /* ------------------------------
+         RESPONSIVE
+      --------------------------------*/
+      @media (max-width: 768px) {
+        #nav-menu {
+          display: none;
+        }
+
+        .menu-toggle {
+          display: block;
+          font-size: 1.8rem;
+          color: #ffcc70;
+          cursor: pointer;
+        }
+
+        .show-menu {
+          display: block;
+          text-align: center;
+          background: rgba(20, 20, 40, 0.95);
+          padding: 15px 0;
+        }
+
+        .hover-top-in img {
+          width: 120px;
+          height: 120px;
+        }
+      }
+
+    .message {
+      max-width: 600px;
+      margin: 0 auto 40px auto;
+    }
+
+    </style>
+  </head>
+
+  <body>
+  
+    <!-- Advisors / Contact Section -->
+    <section id="team" class="section">
+      <div class="container text-center section-heading mb-5">
+        <h3>Our Advisors</h3>
+        <p class="lead">
+          The <strong>EventVerse</strong> team is here to guide and assist you.
+          From managing events to handling technical support and registrations,
+          our members ensure smooth communication and coordination. Reach out to
+          any of our heads below for event-related queries or suggestions.
+        </p>
+      </div>
+
+      <div class="container">
+        <div class="row justify-content-center">
+          <!-- Advisor 1 -->
+          <div class="col-lg-3 col-sm-6 my-3 fade-in">
+            <div class="hover-top-in text-center">
+              <div class="overflow-hidden z-index-1 position-relative px-5">
+                <img
+                  class="rounded-circle border border-5 border-white shadow"
+                  src="https://t3.ftcdn.net/jpg/07/70/29/42/360_F_770294297_XWMJkC5hB7m0DZ9ET3h7DJsyoiCTiLBe.jpg"
+                  alt="Selmon Bhai"
+                />
+              </div>
+              <div
+                class="shadow rounded-3 position-relative mt-n4 bg-white p-4 pt-6 text-center hover-top--in"
+              >
+                <h6>Selmon Bhai</h6>
+                <small>Event Head</small>
+                <div class="pt-2">
+                  <p>+91 9876643210</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Advisor 2 -->
+          <div class="col-lg-3 col-sm-6 my-3 fade-in">
+            <div class="hover-top-in text-center">
+              <div class="overflow-hidden z-index-1 position-relative px-5">
+                <img
+                  class="rounded-circle border border-5 border-white shadow"
+                  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSofCmEGorQiVErCDaIHU4-Kr73xhZTzEfjxA&s"
+                  alt="Hritik Sharma"
+                />
+              </div>
+              <div
+                class="shadow rounded-3 position-relative mt-n4 bg-white p-4 pt-6 text-center hover-top--in"
+              >
+                <h6>Hritik Sharma</h6>
+                <small>Technical Head</small>
+                <div class="pt-2">
+                  <p>+91 9876543210</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Advisor 3 -->
+          <div class="col-lg-3 col-sm-6 my-3 fade-in">
+            <div class="hover-top-in text-center">
+              <div class="overflow-hidden z-index-1 position-relative px-5">
+                <img
+                  class="rounded-circle border border-5 border-white shadow"
+                  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSbJ4Oo-suh4tf3gpfBaSMe1D0sVqaIOFwNqg&s"
+                  alt="Nancy Bayers"
+                />
+              </div>
+              <div
+                class="shadow rounded-3 position-relative mt-n4 bg-white p-4 pt-6 text-center hover-top--in"
+              >
+                <h6>Nancy Bayers</h6>
+                <small>Social Media Head</small>
+                <div class="pt-2">
+                  <p>+91 9336005284</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Advisor 4 -->
+          <div class="col-lg-3 col-sm-6 my-3 fade-in">
+            <div class="hover-top-in text-center">
+              <div class="overflow-hidden z-index-1 position-relative px-5">
+                <img
+                  class="rounded-circle border border-5 border-white shadow"
+                  src="https://t4.ftcdn.net/jpg/07/57/61/23/360_F_757612374_09Q9dyxOKbynCiT3hMUyk3iEuoR1RgJy.jpg"
+                  alt="Minakshi Rai"
+                />
+
+              </div>
+              <div
+                class="shadow rounded-3 position-relative mt-n4 bg-white p-4 pt-6 text-center hover-top--in"
+              >
+                <h6>Minakshi Rai</h6>
+                <small>Management Head</small>
+                <div class="pt-2">
+                  <p>+91 9123456780</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!---Leave a message-->
+    <div class="message mb-5">
+      <h3 class="text-center mb-4">Leave Us a Message</h3>
+      <div class="card p-4 mx-auto" style="max-width: 600px;">
+        <form method="POST" action="{% url 'contact' %}">
+          {% csrf_token %}
+          <div class="mb-3">
+            <label for="name" class="form-label">Name*</label>
+            <input
+              type="text"
+              class="form-control"
+              id="name"
+              name="name"
+              required
+              placeholder="Your Name"
+            />
+          </div>
+          <div class="mb-3">
+            <label for="email" class="form-label">Email*</label>
+            <input
+              type="email"
+              class="form-control"
+              id="email"
+              name="email"
+              required
+              placeholder="Enter your email"
+            />
+          </div>
+          <div class="mb-3">
+            <label for="message" class="form-label">Message</label>
+            <textarea
+              class="form-control"
+              id="message"
+              name="message"
+              rows="4"
+              required
+              placeholder="Type your message here..."
+            ></textarea>
+          </div>
+          <div class="text-center">
+            <button type="submit" class="btn btn-primary px-4">Send Message</button>
+          </div>
+        </form>
+    <script>
+
+      const toggle = document.getElementById("menu-toggle");
+      const menu = document.getElementById("nav-menu");
+      toggle.addEventListener("click", () => {
+        menu.classList.toggle("show-menu");
+      });
+
+
+      const fadeElems = document.querySelectorAll(".fade-in");
+      const observer = new IntersectionObserver(
+        entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) entry.target.style.opacity = 1;
+          });
+        },
+        { threshold: 0.2 }
+      );
+      fadeElems.forEach(el => observer.observe(el));
+    </script>
+  </body>
+</html>
+
+{% endblock %}

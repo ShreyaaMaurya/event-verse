@@ -1,0 +1,9 @@
+- [x] Add media queries to style.css for mobile responsiveness (max-width: 768px)
+  - [x] Hero section: reduce font sizes, adjust padding and card width
+  - [x] About section: stack content vertically, adjust image size
+  - [x] Event grid: adjust to single column or smaller grid
+  - [x] Testimonials: stack cards vertically
+  - [x] Chatbot: adjust position and size for mobile
+  - [x] General: adjust margins, paddings, and font sizes for mobile
+- [x] Check other templates for inline styles that need mobile responsiveness (templates use Bootstrap classes and have responsive inline styles)
+- [ ] Test the changes to ensure desktop UI remains unchanged

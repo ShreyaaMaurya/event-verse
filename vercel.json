@@ -1,0 +1,22 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "event_management/wsgi.py",
+      "use": "@vercel/python",
+      "config": {
+        "maxDuration": 90
+      }
+    }
+  ],
+  "routes": [
+    {
+      "src": "/static/(.*)",
+      "dest": "/static/$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "event_management/wsgi.py"
+    }
+  ]
+}
